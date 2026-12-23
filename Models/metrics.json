@@ -1,0 +1,213 @@
+{
+  "dataset": "SetFit/amazon_reviews_multi_en",
+  "task": "binary sentiment: 1-2 stars negative, 4-5 stars positive, 3 stars dropped",
+  "train_rows": 160000,
+  "test_rows": 4000,
+  "n_per_star": 40000,
+  "labels": [
+    "negative",
+    "positive"
+  ],
+  "folds": 5,
+  "seed": 42,
+  "train_class_counts": {
+    "positive": 80000,
+    "negative": 80000
+  },
+  "test_class_counts": {
+    "negative": 2000,
+    "positive": 2000
+  },
+  "model_comparison": [
+    {
+      "model": "Linear SVM",
+      "accuracy": 0.9055,
+      "macro_f1": 0.9054965978775236,
+      "f1_negative": 0.9060636182902585,
+      "f1_positive": 0.9049295774647887,
+      "precision_negative": 0.900691699604743,
+      "recall_negative": 0.9115,
+      "precision_positive": 0.9104251012145749,
+      "recall_positive": 0.8995,
+      "fit_seconds": 10.4,
+      "predict_seconds": 0.1
+    },
+    {
+      "model": "Logistic Regression",
+      "accuracy": 0.8955,
+      "macro_f1": 0.8954999738749935,
+      "f1_negative": 0.8954477238619309,
+      "f1_positive": 0.895552223888056,
+      "precision_negative": 0.8958958958958959,
+      "recall_negative": 0.895,
+      "precision_positive": 0.8951048951048951,
+      "recall_positive": 0.896,
+      "fit_seconds": 8.5,
+      "predict_seconds": 0.1
+    },
+    {
+      "model": "Multinomial Naive Bayes",
+      "accuracy": 0.87775,
+      "macro_f1": 0.8777472416721401,
+      "f1_negative": 0.8771665410700829,
+      "f1_positive": 0.8783279422741975,
+      "precision_negative": 0.8813730439172135,
+      "recall_negative": 0.873,
+      "precision_positive": 0.8741951461119366,
+      "recall_positive": 0.8825,
+      "fit_seconds": 8.0,
+      "predict_seconds": 0.1
+    },
+    {
+      "model": "XGBoost",
+      "accuracy": 0.8545,
+      "macro_f1": 0.8544839568562435,
+      "f1_negative": 0.852956038403234,
+      "f1_positive": 0.8560118753092528,
+      "precision_negative": 0.8621041879468846,
+      "recall_negative": 0.844,
+      "precision_positive": 0.8472086190009794,
+      "recall_positive": 0.865,
+      "fit_seconds": 27.5,
+      "predict_seconds": 0.2
+    },
+    {
+      "model": "Random Forest",
+      "accuracy": 0.84725,
+      "macro_f1": 0.8472144678146711,
+      "f1_negative": 0.8448844884488449,
+      "f1_positive": 0.8495444471804974,
+      "precision_negative": 0.8581743166580712,
+      "recall_negative": 0.832,
+      "precision_positive": 0.8369723435225619,
+      "recall_positive": 0.8625,
+      "fit_seconds": 28.8,
+      "predict_seconds": 0.2
+    },
+    {
+      "model": "Decision Tree",
+      "accuracy": 0.78725,
+      "macro_f1": 0.7872483910659575,
+      "f1_negative": 0.7878334579905261,
+      "f1_positive": 0.7866633241413888,
+      "precision_negative": 0.7856787667826952,
+      "recall_negative": 0.79,
+      "precision_positive": 0.7888386123680241,
+      "recall_positive": 0.7845,
+      "fit_seconds": 194.6,
+      "predict_seconds": 0.1
+    }
+  ],
+  "cv_results": [
+    {
+      "model": "Logistic Regression",
+      "cv_accuracy_mean": 0.9059437500000002,
+      "cv_accuracy_std": 0.0018864649479913,
+      "cv_macro_f1_mean": 0.9059389228752548,
+      "cv_macro_f1_std": 0.0018863015300647,
+      "seconds": 38.3
+    },
+    {
+      "model": "Linear SVM",
+      "cv_accuracy_mean": 0.90539375,
+      "cv_accuracy_std": 0.0009034655499796,
+      "cv_macro_f1_mean": 0.9053884639396172,
+      "cv_macro_f1_std": 0.0009066756106469,
+      "seconds": 49.0
+    },
+    {
+      "model": "Multinomial Naive Bayes",
+      "cv_accuracy_mean": 0.8886875,
+      "cv_accuracy_std": 0.0020210803113681,
+      "cv_macro_f1_mean": 0.8886865783014286,
+      "cv_macro_f1_std": 0.0020212863719083,
+      "seconds": 37.7
+    }
+  ],
+  "best_model": "Linear SVM",
+  "test_accuracy": 0.9055,
+  "test_macro_f1": 0.9054965978775236,
+  "test_weighted_f1": 0.9054965978775237,
+  "best_fit_seconds": 10.4,
+  "confusion_matrices": {
+    "Logistic Regression": [
+      [
+        1790,
+        210
+      ],
+      [
+        208,
+        1792
+      ]
+    ],
+    "Linear SVM": [
+      [
+        1823,
+        177
+      ],
+      [
+        201,
+        1799
+      ]
+    ],
+    "Multinomial Naive Bayes": [
+      [
+        1746,
+        254
+      ],
+      [
+        235,
+        1765
+      ]
+    ],
+    "Decision Tree": [
+      [
+        1580,
+        420
+      ],
+      [
+        431,
+        1569
+      ]
+    ],
+    "Random Forest": [
+      [
+        1664,
+        336
+      ],
+      [
+        275,
+        1725
+      ]
+    ],
+    "XGBoost": [
+      [
+        1688,
+        312
+      ],
+      [
+        270,
+        1730
+      ]
+    ]
+  },
+  "per_class": {
+    "negative": {
+      "precision": 0.900691699604743,
+      "recall": 0.9115,
+      "f1": 0.9060636182902585,
+      "support": 2000.0
+    },
+    "positive": {
+      "precision": 0.9104251012145749,
+      "recall": 0.8995,
+      "f1": 0.9049295774647887,
+      "support": 2000.0
+    }
+  },
+  "versions": {
+    "python": "3.10.12",
+    "scikit_learn": "1.7.2",
+    "xgboost": "3.2.0"
+  }
+}
