@@ -1,0 +1,21 @@
+# raw dataset (downloaded by src/data.py, too big for GitHub)
+data/
+
+# python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+
+# notebooks
+.ipynb_checkpoints/
+
+# os / editor
+.DS_Store
+.idea/
+.vscode/
+
+# partial training checkpoint (resume helper)
+Models/_comparison_partial.json
