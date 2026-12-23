@@ -93,11 +93,14 @@ committed there, and no API key is needed.
 ## Project structure
 
 ```
-Review-Sentiment-Classifier/
+amazon-review-sentiment-analysis/
+├── README.md                     # this file
 ├── api.py                        # Flask REST API: GET /health, POST /predict
 ├── app.py                        # Streamlit client, calls the API over HTTP
+├── conftest.py                   # puts the project root on sys.path for pytest
 ├── notebooks/
-│   └── sentiment_analysis.ipynb  # exploration, model comparison, error analysis
+│   ├── sentiment_analysis.ipynb  # exploration, model comparison, error analysis
+│   └── sentiment_analysis.html   # rendered copy of the notebook
 ├── src/
 │   ├── data.py                   # download, load, binary labelling, sampling
 │   ├── preprocess.py             # clean_text(), shared by training and prediction
@@ -105,7 +108,6 @@ Review-Sentiment-Classifier/
 │   ├── train.py                  # trains, compares, saves everything into Models/
 │   └── predict.py                # SentimentPredictor: load the saved model and predict
 ├── tests/
-│   ├── test_preprocess.py        # text cleaning cases
 │   ├── test_predict.py           # prediction path, confidence, edge cases
 │   └── test_api.py               # the API contract, using Flask's test client
 ├── Models/
@@ -118,8 +120,18 @@ Review-Sentiment-Classifier/
 │   ├── model_comparison_table.png
 │   ├── confusion_matrices.png    # one per model
 │   └── confusion_matrix_best.png
-├── reports/                      # figures produced by the notebook
-├── screenshots/                  # images used in this README
+├── reports/
+│   ├── class_balance.png
+│   ├── review_length.png
+│   └── top_words.png
+├── screenshots/
+│   ├── api_health.png
+│   ├── app_negative.png
+│   ├── app_prediction.png
+│   ├── confusion_matrices.png
+│   ├── confusion_matrix_best.png
+│   ├── model_comparison.png
+│   └── model_comparison_table.png
 ├── requirements.txt
 ├── RUN_GUIDE_WINDOWS.md          # step-by-step setup on Windows
 └── .gitignore
